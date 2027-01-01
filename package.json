@@ -1,0 +1,40 @@
+{
+  "name": "standard-template",
+  "version": "1.0.0",
+  "description": "Repository template with Git flow, semantic versioning and enforced conventions.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "bun@1.4.4",
+  "devDependencies": {
+    "@astrojs/starlight": "0.43.4",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
+    "@types/bun": "1.4.4",
+    "astro": "7.5.3",
+    "eslint": "9.39.5",
+    "globals": "17.15.1",
+    "gts": "7.0.0",
+    "lefthook": "2.3.3",
+    "prettier": "3.10.3",
+    "secretlint": "13.1.0",
+    "sharp": "0.35.6",
+    "starlight-links-validator": "0.27.2",
+    "typescript": "6.0.3"
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ],
+    "rules": {
+      "body-max-line-length": [
+        0
+      ],
+      "footer-max-line-length": [
+        0
+      ]
+    }
+  },
+  "prettier": "gts/.prettierrc.json"
+}

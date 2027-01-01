@@ -1,0 +1,7 @@
+bun.lock
+dist
+build
+coverage
+.cache
+**/.astro
+.claude/worktrees

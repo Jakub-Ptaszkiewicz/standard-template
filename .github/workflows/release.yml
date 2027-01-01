@@ -1,0 +1,27 @@
+name: release
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {fetch-depth: 0}
+      - name: Check that the tag is on its branch and matches package.json
+        run: |
+          branch=main
+          if [[ "$GITHUB_REF_NAME" == *-rc.* ]]; then
+            version="${GITHUB_REF_NAME#v}"
+            branch="release/${version%-rc.*}"
+            echo "PRERELEASE=--prerelease" >> "$GITHUB_ENV"
+          fi
+          git merge-base --is-ancestor "$GITHUB_SHA" "origin/$branch"
+          test "$GITHUB_REF_NAME" = "v$(jq -r .version package.json)"
+      - run: make container CMD="make verify"
+      - run: make -s container CMD="make -s release-notes" > "$RUNNER_TEMP/notes.md"
+      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" $PRERELEASE
+        env:
+          GH_TOKEN: ${{ github.token }}
